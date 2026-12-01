@@ -50,7 +50,6 @@
     .deck {
       z-index: 1;
       background: transparent !important;
-      perspective: 1800px;
       --radius: 14px;
       --radius-sm: 10px;
       --radius-lg: 16px;
@@ -66,32 +65,93 @@
       padding: 86px 72px 76px;
       justify-content: flex-start;
       background: transparent;
-      transform: translate3d(70px, 0, -90px) rotateY(-5deg) scale(0.95);
-      filter: blur(6px);
-      transition:
-        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity, filter;
+      transform: none;
+      filter: none;
+      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .slide.is-active {
-      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-      filter: blur(0px);
+      transform: none;
+      filter: none;
     }
     .slide.is-prev {
-      transform: translate3d(-70px, 0, -90px) rotateY(5deg) scale(0.94);
-      filter: blur(6px);
+      transform: none;
+      filter: none;
     }
+
+    /* Choreographed "Elements Fly In From Outside" transition */
+    @keyframes kf-fly-left {
+      from { opacity: 0; transform: translate3d(-120px, 0, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes kf-fly-right {
+      from { opacity: 0; transform: translate3d(140px, 0, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes kf-fly-top {
+      from { opacity: 0; transform: translate3d(0, -48px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes kf-fly-bottom {
+      from { opacity: 0; transform: translate3d(0, 88px, 0) scale(0.96); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes kf-fade-left {
+      from { opacity: 0; transform: translate3d(-150px, 0, 0) scale(0.96); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes kf-fade-right {
+      from { opacity: 0; transform: translate3d(150px, 0, 0) scale(0.96); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes kf-fade-up {
+      from { opacity: 0; transform: translate3d(0, 90px, 0) scale(0.97); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes kf-rise {
+      from { opacity: 0; transform: translate3d(0, 80px, 0) scale(0.96); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .slide.is-active .kicker-badge {
+      animation: kf-fly-top 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.03s both;
+    }
+    .slide.is-active .h1.anim-rise-in,
+    .slide.is-active .h2.anim-rise-in {
+      animation: kf-fly-left 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+    }
+    .slide.is-active .lede {
+      animation: kf-fly-left 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+    .slide.is-active .anim-fade-left {
+      animation: kf-fade-left 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+    }
+    .slide.is-active .anim-fade-right {
+      animation: kf-fade-right 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+    }
+    .slide.is-active .anim-fade-up {
+      animation: kf-fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.20s both;
+    }
+    .slide.is-active .cover-stats .cover-stat:nth-child(1) { animation: kf-fly-bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    .slide.is-active .cover-stats .cover-stat:nth-child(2) { animation: kf-fly-bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+    .slide.is-active .cover-stats .cover-stat:nth-child(3) { animation: kf-fly-bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+    .slide.is-active .content-col > .row.wrap {
+      animation: kf-fly-bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both;
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .slide, .slide.is-active, .slide.is-prev {
+      .slide, .slide.is-active, .slide.is-prev,
+      .slide.is-active * {
         transition: none !important;
+        animation: none !important;
         transform: none !important;
         filter: none !important;
       }
     }
     html[data-preview="1"] .slide,
-    html[data-preview="1"] .slide.is-active {
+    html[data-preview="1"] .slide.is-active,
+    html[data-preview="1"] .slide.is-active * {
       transition: none !important;
+      animation: none !important;
       transform: none !important;
       filter: none !important;
     }
