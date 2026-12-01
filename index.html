@@ -955,7 +955,155 @@
       display: block;
     }
 
-    /* Slide 2: Mục lục (Stepped Timeline Roadmap) */
+    /* Slide 2: Mục lục (Stepped Timeline Roadmap + Overview Aside) */
+    .toc-stage {
+      display: grid;
+      grid-template-columns: 1.44fr 1fr;
+      gap: 36px;
+      align-items: end;
+      width: 100%;
+    }
+    .toc-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    .toc-summary-card {
+      padding: 20px 22px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 244, 255, 0.85) 100%);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="tokyo-night"] .toc-summary-card {
+      background: var(--surface-2);
+    }
+    .toc-summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .toc-summary-head span {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .toc-summary-head svg {
+      width: 22px;
+      height: 22px;
+      color: var(--accent);
+    }
+    .toc-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .toc-metric {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      text-align: center;
+    }
+    html[data-theme="tokyo-night"] .toc-metric {
+      background: rgba(15, 23, 42, 0.45);
+    }
+    .toc-metric b {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1.1;
+      color: var(--text-1);
+    }
+    .toc-metric small {
+      display: block;
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--text-3);
+      font-weight: 600;
+    }
+    .toc-summary-desc {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--text-2);
+    }
+    .toc-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toc-pillar {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.90);
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    html[data-theme="tokyo-night"] .toc-pillar {
+      background: var(--surface-2);
+    }
+    .toc-pillar-badge {
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(37, 99, 235, 0.10);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .toc-pillar:nth-child(2) .toc-pillar-badge {
+      background: rgba(124, 58, 237, 0.10);
+      color: #7c3aed;
+    }
+    .toc-pillar:nth-child(3) .toc-pillar-badge {
+      background: rgba(225, 29, 72, 0.10);
+      color: #e11d48;
+    }
+    .toc-pillar strong {
+      display: block;
+      font-size: 16.5px;
+      color: var(--text-1);
+      margin-bottom: 2px;
+    }
+    .toc-pillar span {
+      display: block;
+      font-size: 14.5px;
+      color: var(--text-2);
+      line-height: 1.38;
+    }
+    .toc-tip-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(37, 99, 235, 0.08), rgba(124, 58, 237, 0.08));
+      border: 1px dashed rgba(37, 99, 235, 0.30);
+      font-size: 14.5px;
+      color: var(--text-2);
+      line-height: 1.35;
+    }
+    .toc-tip-box svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
     .toc-roadmap {
       position: relative;
       display: flex;
@@ -1582,7 +1730,7 @@
     </div>
 
     <div class="slide-body">
-      <div class="stage-split">
+      <div class="toc-stage">
         <div class="content-col">
           <div class="kicker-badge">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
@@ -1700,37 +1848,49 @@
             </div>
           </div>
         </div>
-        <div class="media-col" data-anim="fade-right">
-          <div class="media-fan" data-fan="2">
-            <figure class="fan-card contain pos-active" data-title="Công an hiệu Công an Nhân dân Việt Nam — Giữ gìn an ninh trật tự" data-source="Nguồn: Wikimedia Commons (Public Domain)">
-              <img src="images/cand-emblem.png" alt="Công an hiệu Công an Nhân dân Việt Nam">
-              <span class="fan-num">1</span>
-              <span class="fan-badge">Công an Nhân dân Việt Nam</span>
-            </figure>
-            <figure class="fan-card pos-left" data-title="Lễ chào cờ tại Quảng trường Ba Đình — Ý thức Quốc phòng – An ninh" data-source="Nguồn: Wikimedia Commons · CC BY 2.0 (shunei1506)">
-              <img src="images/ba-dinh-square.jpg" alt="Quảng trường Ba Đình Hà Nội">
-              <span class="fan-num">2</span>
-              <span class="fan-badge">Quảng trường Ba Đình</span>
-            </figure>
-            <figure class="fan-card contain pos-right" data-title="Quốc huy nước Cộng hòa Xã hội Chủ nghĩa Việt Nam" data-source="Nguồn: Họa sĩ Bùi Trang Chước · Wikimedia Commons (Public Domain)">
-              <img src="images/vietnam-emblem.png" alt="Quốc huy nước CHXHCN Việt Nam">
-              <span class="fan-num">3</span>
-              <span class="fan-badge">Quốc huy CHXHCN Việt Nam</span>
-            </figure>
+        <div class="toc-aside" data-anim="fade-right">
+          <div class="toc-summary-card">
+            <div class="toc-summary-head">
+              <span>Tổng quan cấu trúc bài</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="toc-metrics">
+              <div class="toc-metric"><b>4</b><small>Phần chính</small></div>
+              <div class="toc-metric"><b>10</b><small>Trang trình bày</small></div>
+              <div class="toc-metric"><b>3</b><small>Bộ luật gốc</small></div>
+            </div>
+            <p class="toc-summary-desc">
+              Mạch bài đi từ nhận thức pháp lý nền tảng, nhận diện 5 dấu hiệu cấu thành, phân loại 4 nhóm tội danh đến phân tích nguyên nhân để chủ động phòng ngừa.
+            </p>
           </div>
-          <div class="fan-controls">
-            <div class="fan-thumbs"></div>
-            <div class="fan-actions">
-              <button type="button" class="fan-btn fan-prev" title="Ảnh trước">‹</button>
-              <button type="button" class="fan-btn fan-next" title="Ảnh tiếp">›</button>
-              <button type="button" class="fan-btn fan-toggle">Xòe ảnh</button>
-              <button type="button" class="fan-btn fan-add">+ Thêm ảnh</button>
-              <input type="file" class="fan-add-input" accept="image/*" multiple>
+
+          <div class="toc-pillars">
+            <div class="toc-pillar">
+              <span class="toc-pillar-badge">HP 2013</span>
+              <div>
+                <strong>Điều 19, 20, 21 · Quyền hiến định</strong>
+                <span>Mọi người có quyền bất khả xâm phạm về thân thể, danh dự và nhân phẩm.</span>
+              </div>
+            </div>
+            <div class="toc-pillar">
+              <span class="toc-pillar-badge">BLDS 2015</span>
+              <div>
+                <strong>Điều 34 · Bảo vệ uy tín cá nhân</strong>
+                <span>Khẳng định danh dự, nhân phẩm, uy tín của cá nhân được pháp luật bảo vệ.</span>
+              </div>
+            </div>
+            <div class="toc-pillar">
+              <span class="toc-pillar-badge">BLHS 2015</span>
+              <div>
+                <strong>Điều 12 &amp; Điều 140 – 156</strong>
+                <span>Chủ thể đủ 16 tuổi trở lên; quy định chế tài cho 4 nhóm tội danh cụ thể.</span>
+              </div>
             </div>
           </div>
-          <div class="media-cap">
-            <strong>Công an hiệu Công an Nhân dân Việt Nam — Giữ gìn an ninh trật tự</strong>
-            <span>Nguồn: Wikimedia Commons (Public Domain)</span>
+
+          <div class="toc-tip-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>Rê chuột hoặc bấm vào từng mục <strong>01 – 04</strong> bên trái để mở tóm tắt điều luật chi tiết.</span>
           </div>
         </div>
       </div>
