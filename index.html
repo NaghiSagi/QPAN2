@@ -50,6 +50,7 @@
     .deck {
       z-index: 1;
       background: transparent !important;
+      perspective: 1800px;
       --radius: 14px;
       --radius-sm: 10px;
       --radius-lg: 16px;
@@ -65,6 +66,34 @@
       padding: 86px 72px 76px;
       justify-content: flex-start;
       background: transparent;
+      transform: translate3d(70px, 0, -90px) rotateY(-5deg) scale(0.95);
+      filter: blur(6px);
+      transition:
+        opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.68s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity, filter;
+    }
+    .slide.is-active {
+      transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
+      filter: blur(0px);
+    }
+    .slide.is-prev {
+      transform: translate3d(-70px, 0, -90px) rotateY(5deg) scale(0.94);
+      filter: blur(6px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slide, .slide.is-active, .slide.is-prev {
+        transition: none !important;
+        transform: none !important;
+        filter: none !important;
+      }
+    }
+    html[data-preview="1"] .slide,
+    html[data-preview="1"] .slide.is-active {
+      transition: none !important;
+      transform: none !important;
+      filter: none !important;
     }
     /* Hide per-slide constellation when full-viewport #global-fx-layer is active; keep orbit-ring & preview mode */
     .slide .fx-layer[data-fx="constellation"] {
@@ -1683,14 +1712,14 @@
         </div>
         <div class="media-col" data-anim="fade-left">
           <figure class="img-frame contain media-slot" data-slot="3">
-            <img src="images/court-emblem.png" alt="Biểu trưng Tòa án Nhân dân nước CHXHCN Việt Nam">
-            <span class="img-tag">Tòa án Nhân dân</span>
+            <img src="images/web-bully.png" alt="Bắt Nạt Và Quấy Rối Trên Mạng">
+            <span class="img-tag">Ảnh</span>
             <button type="button" class="media-upload-btn" title="Chọn ảnh hoặc video từ máy">+ Đổi ảnh / Video</button>
             <input type="file" class="media-input" accept="image/*,video/*">
           </figure>
           <div class="media-cap">
-            <strong>Biểu trưng Tòa án Nhân dân Việt Nam</strong>
-            <span>Nguồn: Tòa án Nhân dân Tối cao · Wikimedia Commons (Public Domain)</span>
+            <strong>Bắt Nạt Và Quấy Rối Trên Mạng</strong>
+            <span>https://iconscout.com/illustration-packs/web-bully</span>
           </div>
         </div>
       </div>
@@ -2683,6 +2712,50 @@
 </div>
 
 <script src="assets/runtime.js"></script>
+<script>
+  /* Fallback for GitHub Pages when Jekyll ignores _util.js without .nojekyll */
+  (function () {
+    window.HPX = window.HPX || {};
+    if (window.HPX._u) return;
+    const U = window.HPX._u = {};
+    U.css = (el, name, fb) => getComputedStyle(el).getPropertyValue(name).trim() || fb;
+    U.accent = (el, fb) => U.css(el, '--accent', fb || '#7c5cff');
+    U.accent2 = (el, fb) => U.css(el, '--accent-2', fb || '#22d3ee');
+    U.text = (el, fb) => U.css(el, '--text-1', fb || '#eaeaf2');
+    U.palette = (el) => [U.accent(el, '#7c5cff'), U.accent2(el, '#22d3ee'), U.css(el, '--good', '#22c55e'), U.css(el, '--warn', '#f59e0b'), U.css(el, '--bad', '#ef4444')];
+    U.canvas = (el) => {
+      if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+      const c = document.createElement('canvas');
+      c.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;';
+      el.appendChild(c);
+      const ctx = c.getContext('2d');
+      let w = 0, h = 0, dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+      const fit = () => {
+        const r = el.getBoundingClientRect();
+        w = Math.max(1, r.width | 0);
+        h = Math.max(1, r.height | 0);
+        c.width = (w * dpr) | 0;
+        c.height = (h * dpr) | 0;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      fit();
+      const ro = new ResizeObserver(fit);
+      ro.observe(el);
+      return {
+        c, ctx,
+        get w() { return w; }, get h() { return h; }, get dpr() { return dpr; },
+        destroy() { try { ro.disconnect(); } catch (e) {} if (c.parentNode) c.parentNode.removeChild(c); }
+      };
+    };
+    U.loop = (fn) => {
+      let raf = 0, stopped = false, t0 = performance.now();
+      const tick = (t) => { if (stopped) return; fn((t - t0) / 1000); raf = requestAnimationFrame(tick); };
+      raf = requestAnimationFrame(tick);
+      return () => { stopped = true; cancelAnimationFrame(raf); };
+    };
+    U.rand = (a, b) => a + Math.random() * (b - a);
+  })();
+</script>
 <script src="assets/animations/fx-runtime.js"></script>
 <script>
   /* Interactive local media slot loader + shared HCMUTE logo uploader + Interactive Zoomable Cards */
